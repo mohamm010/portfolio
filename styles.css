@@ -1,0 +1,130 @@
+:root{
+  --bg:#fbfbf9;
+  --surface:#ffffff;
+  --ink:#15181c;
+  --muted:#5b6470;
+  --line:#e4e5e1;
+  --accent:#1b4d3e;
+  --accent-ink:#ffffff;
+  --radius:14px;
+  --max:860px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1113;
+    --surface:#16191c;
+    --ink:#f2f3f1;
+    --muted:#a3abb5;
+    --line:#262a2f;
+    --accent:#4fae8c;
+    --accent-ink:#0c1512;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;z-index:9;background:var(--surface);padding:.5rem .8rem;border-radius:8px}
+
+.hero,.grid,main>section,footer{max-width:var(--max);margin-inline:auto;padding-inline:1.25rem}
+.hero{
+  display:flex;flex-direction:column;gap:1.25rem;
+  padding-top:2.5rem;padding-bottom:1.75rem;
+}
+.photo{
+  width:104px;height:104px;border-radius:50%;
+  object-fit:cover;object-position:center 22%;
+  border:1px solid var(--line);
+  background:var(--surface);
+}
+h1{
+  margin:0;
+  font-size:clamp(1.75rem,6.4vw,2.6rem);
+  line-height:1.12;letter-spacing:-.02em;font-weight:700;
+}
+.role{
+  margin:.4rem 0 0;font-size:clamp(1.05rem,3.4vw,1.3rem);
+  font-weight:600;color:var(--accent);letter-spacing:.01em;
+}
+.lede{margin:.65rem 0 0;color:var(--muted);font-size:1.03rem;max-width:44ch}
+
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.35rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);
+  font-size:.92rem;font-weight:550;text-decoration:none;
+  transition:border-color .15s ease,transform .15s ease;
+}
+.btn:hover{border-color:var(--accent)}
+.btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-solid:hover{filter:brightness(1.06)}
+
+main{padding-bottom:1rem}
+main>section{padding-block:1.9rem;border-top:1px solid var(--line)}
+h2{
+  margin:0 0 1.1rem;font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.13em;color:var(--muted);
+}
+
+.grid{display:grid;gap:1rem}
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.15rem 1.15rem 1.05rem;
+  display:flex;flex-direction:column;
+}
+.card h3{margin:0 0 .5rem;font-size:1.08rem;line-height:1.3;letter-spacing:-.01em}
+.card p{margin:0 0 .85rem;color:var(--muted);font-size:.96rem}
+.card p strong{color:var(--ink);font-weight:650}
+.card .stack{
+  margin:auto 0 .9rem;padding-top:.35rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.79rem;letter-spacing:.01em;color:var(--muted);
+}
+.repo{
+  align-self:flex-start;font-size:.9rem;font-weight:600;text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+}
+
+#about p{margin:0;max-width:62ch;color:var(--muted);font-size:1rem}
+#about p{color:var(--ink)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.chips li{
+  padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);font-size:.87rem;color:var(--ink);
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding-top:1.4rem;padding-bottom:2.4rem;
+  font-size:.86rem;color:var(--muted);
+}
+footer p{margin:0}
+.foot-links{display:flex;gap:1rem;margin-top:.5rem;flex-wrap:wrap}
+.foot-links a{color:var(--muted)}
+
+@media (min-width:640px){
+  .hero{flex-direction:row;align-items:center;gap:1.9rem;padding-top:3.5rem;padding-bottom:2.4rem}
+  .photo{width:132px;height:132px}
+  .grid{grid-template-columns:1fr 1fr}
+  .hero-text{flex:1}
+}
+@media (min-width:900px){
+  .photo{width:148px;height:148px}
+  main>section{padding-block:2.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
